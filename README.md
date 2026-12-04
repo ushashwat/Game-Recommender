@@ -157,41 +157,10 @@ npm run eval
 
 ---
 
-## Assumptions
-- The API accepts `gameId` because it is a backend-to-backend service called by a game page that already has the ID. Titles are not unique across studios or editions, whereas `gameId` gives exact O(1) lookup, clean caching, and strict input validation. `npm run demo` resolves titles locally, and unknown, inactive, or off-brand IDs return `404`.
-- `brands[]` controls which casino brands can offer each game. Per-player checks (such as self-exclusion or stake limits) depend on user-account data and are handled by the calling casino platform.
-- Recommendations are item-to-item only (no player history or collaborative filtering).
-- Enrichment ground truth is the clean synthetic catalogue before degradation.
-
 ## Known Limitations
 - **Enrichment does not help every individual game:** Average `Precision@5` rises (`0.6273` to `0.6909`), but individual games can lose a good neighbour after enrichment (e.g. `Osiris and the Green Kingdom`).
 - **Small, synthetic evaluation set:** Only `28` degraded games for enrichment and `23` tag-derived matching queries (no real player clicks or human ratings), so metrics are directional and do not prove live commercial lift.
 - **Score threshold depends on the current model and catalogue:** `0.55` was calibrated for `text-embedding-3-small` on these 100 games. Changing the embedding model or catalogue can shift similarity scores and requires recalibration.
-
-## Intentionally Left Out
-- **Vector database:** Offline cosine similarity + precomputed O(1) lookup handles 100-10,000 games with no vector DB.
-- **Metrics backend, CI/CD, and Terraform:** Out of scope per the brief (see [`docs/ADR.md`](./docs/ADR.md)).
-- **Rate limiting, TLS, and key rotation:** Handled at the API Gateway / load balancer and deployment layer.
-- **Secrets manager:** Local runs use `.env`. In team setups with coding agents, inject secrets per command via something like Infisical so no `.env` file sits on disk/terminal where an agent could read it.
-
-**Production Metrics:**
-- **Latency & availability:** p50/p95/p99 latency, HTTP 4xx/5xx rates.
-- **Pipeline health:** Index age, LLM fallback/error rate, eval check pass/fail.
-- **Recommender behaviour:** Decline rate, brand coverage, click-through rate vs baseline.
-
----
-
-## Time Allocation
-| Block | Approx. Time |
-|---|---|
-| Planning, schema & dataset preparation | ~1h |
-| Offline enrichment & embedding pipeline | ~30m |
-| Service, testing & AI evaluation | ~1h30m |
-| ADR, skills, docs & formatting | ~1h |
-
-### AI Models & Artifacts Used
-- **Models:** Claude and Gemini for coding and review, plus `openai/gpt-6-luna` and `openai/text-embedding-3-small` via OpenRouter.
-- **Retained artifacts:** [`AGENTS.md`](./AGENTS.md), [`.agents/skills/`](./.agents/skills/) (`secure-coding`, `dependency-scan`, `security-audit`, `prototype-to-production`), [`prompts/`](./prompts/), and [`docs/DECISIONS.md`](./docs/DECISIONS.md).
-
-### One AI Output Rejected
-The assistant first suggested `vitest`, `fastify`, `dotenv`, and the `openai` SDK. The dependency scan found **5 high-severity vulnerabilities** in `vitest`'s dependency tree (`tinyglobby` / `picomatch`) with no non-breaking fix. It was switched to Node 22+ built-ins (`node:test`, `node:http`, `process.loadEnvFile`, `fetch`) plus `zod` only, reaching **0 `npm audit` vulnerabilities**.
+- The API accepts `gameId` because it is a backend-to-backend service called by a game page that already has the ID. Titles are not unique across studios or editions, whereas `gameId` gives exact O(1) lookup, clean caching, and strict input validation. `npm run demo` resolves titles locally, and unknown, inactive, or off-brand IDs return `404`.
+- `brands[]` controls which casino brands can offer each game. Per-player checks (such as self-exclusion or stake limits) depend on user-account data and are handled by the calling casino platform.
+- Recommendations are item-to-item only (no player history or collaborative filtering).
