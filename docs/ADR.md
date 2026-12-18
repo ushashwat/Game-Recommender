@@ -57,8 +57,3 @@ Load Balancer -> Recommender Service (<1 ms)
 ## Scaling and Triggers
 - **Traffic growth (higher request rate):** Scale stateless ECS Fargate tasks horizontally on CPU / p95 latency, and add short-lived response caching (30-60s) at CloudFront or the casino backend keyed by `(gameId, brand, limit)`.
 - **Catalogue growth (>50,000 games):** Move the precomputed `gameId -> neighbors` lookup table from a local JSON artifact into ElastiCache (Redis) or DynamoDB so service container memory stays O(1), and use an offline approximate nearest-neighbour index during the batch build step when offline all-pairs similarity exceeds the batch window.
-
-## Evidence to Revisit This Decision
-- **Commercial / engagement:** Online A/B test shows click-through or game-launch rate does not beat a simpler non-AI baseline (e.g. top-played games in the same category on that brand).
-- **Quality / compliance:** Evaluation checks regress on a catalogue update, or Responsible Gambling / compliance review flags unsuitable pairings across volatility tiers.
-- **Operational:** Catalogue updates require sub-second live reflection (e.g. real-time jackpot state driving recommendations), or neighbour index size grows past single-process memory limits.
