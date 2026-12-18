@@ -37,7 +37,7 @@ Operating threshold: **0.55**
 | Recall@5 | 0.2264 | **0.2496** | Informational | - |
 | Active coverage (% of 169 active game/brand queries returning >=1 match) | 98.8% (2 declines) | 98.2% (3 declines - adds bingo outlier decline) | Informational | - |
 
-### Threshold Calibration Sweep
+### Threshold Calibration
 
 | Threshold (`minScore`) | Precision@5 | Coverage % | `mustNot` Violations |
 |---|---|---|---|
@@ -48,17 +48,3 @@ Operating threshold: **0.55**
 | 0.65 | 0.6909 | 98.2% | 0 |
 | 0.70 | 0.6803 | 98.2% | 0 |
 | 0.75 | 0.7553 | 84.0% | 0 |
-
-### Concrete Matching & Decline Cases
-- **[decline] Moonlit Marquee Bingo** (`g_0088`, `lucky-harbour`)
-  - Enriched: *(declined)*
-  - Raw: Moon Gate Mahjong Reels (`g_0053`, 0.5508)
-- **[imperfect-neighbour] Pharaoh's Curse: Sands of Judgment** (`g_0005`, `redcrest`)
-  - Enriched: Tomb of Anubis (`g_0001`, 0.8027), Osiris and the Green Kingdom (`g_0012`, 0.8016), Scarab Caravan (`g_0010`, 0.8011)
-  - Raw: Osiris and the Green Kingdom (`g_0012`, 0.8098), Tomb of Anubis (`g_0001`, 0.8043), Scarab Caravan (`g_0010`, 0.802)
-- **[thin-record-lift] Osiris and the Green Kingdom** (`g_0012`, `redcrest`)
-  - Enriched: Pharaoh's Curse: Sands of Judgment (`g_0005`, 0.8016), Tomb of Anubis (`g_0001`, 0.7948), Pegasus Over the Aegean Deluxe (`g_0093`, 0.7944)
-  - Raw: Labyrinth of the Minotaur (`g_0014`, 0.8206), Pharaoh's Curse: Sands of Judgment (`g_0005`, 0.8098), Tomb of Anubis (`g_0001`, 0.8002)
-- **[unavailable] Pegasus Over the Aegean** (`g_0016`, `northstar`)
-  - Enriched: *(declined)*
-  - Raw: *(declined)*
